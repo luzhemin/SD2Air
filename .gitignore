@@ -1,0 +1,27 @@
+# 构建产物
+build/
+dist/
+**/build/
+
+# 烧录镜像 / 二进制转储
+*.bin
+*.hex
+*.elf
+*.map
+
+# 本地归档（旧镜像、原厂资料、调试文件，不提交）
+_archive/
+sd2aio/
+Vendor_Original_flash.bin
+
+# 临时/调试文件
+_*
+*.log
+.workbuddy/
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

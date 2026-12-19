@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SD2Air 内网管理页 · 预览</title>
+<style>
+:root{--bg:#070a0d;--card:#101a22;--bd:#1e2e3a;--fg:#e6f0f6;--mut:#7d919e;--ac:#35d6e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+font:14px/1.55 -apple-system,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei',sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;gap:10px;padding:13px 16px;background:var(--card);
+border:1px solid var(--bd);border-radius:14px;margin-bottom:14px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.4px}
+.brand small{display:block;color:var(--mut);font-weight:400;font-size:11.5px;
+font-family:ui-monospace,Consolas,monospace}
+nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:var(--mut);text-decoration:none;padding:6px 12px;border:1px solid var(--bd);
+border-radius:8px;font-size:13px;cursor:pointer}
+nav a.on,nav a:hover{color:#04121a;background:var(--ac);border-color:var(--ac);font-weight:600}
+section{background:var(--card);border:1px solid var(--bd);border-radius:14px;
+padding:14px 16px;margin-bottom:14px}
+h2{margin:0 0 8px;font-size:12px;letter-spacing:1.2px;color:var(--mut);font-weight:600}
+.row{display:flex;justify-content:space-between;gap:14px;padding:7px 0;
+border-bottom:1px dashed #16242e;font-size:13.5px}
+.row:last-child{border:0}.row .k{color:var(--mut);white-space:nowrap}
+.row .v{font-family:ui-monospace,Consolas,monospace;text-align:right;word-break:break-all}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px}
+.metric{background:#0c141b;border:1px solid var(--bd);border-radius:10px;padding:10px 12px}
+.metric .t{font-size:11px;color:var(--mut);letter-spacing:.5px}
+.metric .n{font-size:19px;font-weight:700;margin-top:3px;
+font-family:ui-monospace,Consolas,monospace}
+.metric .n.big{font-size:34px;line-height:1.15}
+.bar{height:6px;border-radius:3px;background:#16242e;overflow:hidden;margin-top:7px}
+.bar i{display:block;height:100%;border-radius:3px}
+label{display:block;margin:13px 0 6px;color:var(--mut);font-size:12.5px}
+input,select{width:100%;padding:10px;background:#0c141b;border:1px solid var(--bd);
+color:var(--fg);border-radius:8px;font-size:15px;font-family:inherit}
+input[type=range]{padding:0;height:28px}
+button{margin-top:16px;padding:11px 20px;border:0;border-radius:9px;background:var(--ac);
+color:#04121a;font-size:15px;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--fg);border:1px solid var(--bd);font-weight:500}
+.flex2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note{color:var(--mut);font-size:12.5px;margin-top:10px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #16242e}
+th{color:var(--mut);font-weight:500;font-size:12px}
+td.mono{font-family:ui-monospace,Consolas,monospace}
+@media(max-width:520px){.flex2{grid-template-columns:1fr}}
+.banner{border:1px dashed #2a4652;color:var(--mut);font-size:12.5px;
+padding:10px 14px;border-radius:12px;margin-bottom:14px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="banner">这是固件 Web 管理页的静态预览（数据为示例值）。设备实际地址形如 http://192.168.1.88/</div>
+
+  <header>
+    <div class="brand">SD2Air<small>v3.4 · 浦东张江 · 192.168.1.88</small></div>
+    <nav>
+      <a class="on" data-tab="status">状态</a>
+      <a data-tab="config">配置</a>
+      <a data-tab="wifi">WiFi</a>
+      <a data-tab="json">JSON</a>
+    </nav>
+  </header>
+
+  <!-- ================= 状态页 ================= -->
+  <div id="tab-status">
+    <section>
+      <h2>概览</h2>
+      <div class="grid">
+        <div class="metric">
+          <div class="t">US AQI</div>
+          <div class="n big" style="color:#00e400">42</div>
+          <div class="t">Good</div>
+        </div>
+        <div class="metric">
+          <div class="t">WiFi 信号</div>
+          <div class="n">-52 dBm</div>
+          <div class="bar"><i style="width:96%;background:#00e400"></i></div>
+          <div class="t">96%</div>
+        </div>
+        <div class="metric">
+          <div class="t">空闲内存</div>
+          <div class="n">27 KB</div>
+          <div class="t">碎片 6%</div>
+        </div>
+        <div class="metric">
+          <div class="t">运行时长</div>
+          <div class="n" style="font-size:16px">2 天 03:15:42</div>
+          <div class="t">固件 v3.4</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>系统资源</h2>
+      <div class="grid">
+        <div class="metric">
+          <div class="t">固件占用</div>
+          <div class="n">372 KB</div>
+          <div class="bar"><i style="width:36%;background:#00e400"></i></div>
+          <div class="t">36% · 共 1024 KB</div>
+        </div>
+        <div class="metric">
+          <div class="t">RAM 余量</div>
+          <div class="n">27.2 KB</div>
+          <div class="bar"><i style="width:61%;background:#ffe800"></i></div>
+          <div class="t">最低 24.8 KB</div>
+        </div>
+        <div class="metric">
+          <div class="t">堆碎片</div>
+          <div class="n">6%</div>
+          <div class="bar"><i style="width:6%;background:#00e400"></i></div>
+          <div class="t">最大连续 23.5 KB</div>
+        </div>
+        <div class="metric">
+          <div class="t">CPU</div>
+          <div class="n">80 MHz</div>
+          <div class="t">主循环 6.1 kHz</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>网络连接</h2>
+      <div class="row"><span class="k">连接状态</span><span class="v"><span class="dot" style="background:#00e400"></span>已连接</span></div>
+      <div class="row"><span class="k">WiFi 名称</span><span class="v">Zhangjiang-5G</span></div>
+      <div class="row"><span class="k">信号强度</span><span class="v">-52 dBm (96%, 已连接)</span></div>
+      <div class="row"><span class="k">IP 地址</span><span class="v">192.168.1.88</span></div>
+      <div class="row"><span class="k">网关 / 掩码</span><span class="v">192.168.1.1 / 255.255.255.0</span></div>
+      <div class="row"><span class="k">DNS</span><span class="v">192.168.1.1</span></div>
+      <div class="row"><span class="k">信道 / BSSID</span><span class="v">6 / A4:56:02:1C:8F:31</span></div>
+      <div class="row"><span class="k">MAC 地址</span><span class="v">5C:CF:7F:12:AB:09</span></div>
+    </section>
+
+    <section>
+      <h2>系统详情</h2>
+      <div class="row"><span class="k">当前时间</span><span class="v">2026-12-08 16:42:10 (UTC+8)</span></div>
+      <div class="row"><span class="k">运行时长</span><span class="v">2 天 03:15:42</span></div>
+      <div class="row"><span class="k">CPU 主频</span><span class="v">80 MHz</span></div>
+      <div class="row"><span class="k">主循环频率</span><span class="v">6142 Hz（最近 1 秒，越高说明越空闲）</span></div>
+      <div class="row"><span class="k">RAM 空闲</span><span class="v">27864 B（27.2 KB）</span></div>
+      <div class="row"><span class="k">RAM 最低</span><span class="v">25392 B（24.8 KB，开机 44.6 KB）</span></div>
+      <div class="row"><span class="k">最大连续块</span><span class="v">24064 B（23.5 KB）</span></div>
+      <div class="row"><span class="k">堆碎片</span><span class="v">6%</span></div>
+      <div class="row"><span class="k">连续栈余量</span><span class="v">3920 B</span></div>
+      <div class="row"><span class="k">Flash 芯片</span><span class="v">4 MB（物理 4 MB, 40 MHz DIO）</span></div>
+      <div class="row"><span class="k">固件占用</span><span class="v">372.3 KB / 1024.0 KB（36%）</span></div>
+      <div class="row"><span class="k">程序空间余量</span><span class="v">651.7 KB</span></div>
+      <div class="row"><span class="k">固件 MD5</span><span class="v">9f2c41ab77de</span></div>
+      <div class="row"><span class="k">SDK / Core</span><span class="v">2.2.2-dev / 3.1.2</span></div>
+      <div class="row"><span class="k">启动版本</span><span class="v">boot v31</span></div>
+      <div class="row"><span class="k">复位原因</span><span class="v">Software/System restart</span></div>
+      <div class="row"><span class="k">芯片 ID</span><span class="v">0012AB09</span></div>
+    </section>
+
+    <section>
+      <h2>空气质量</h2>
+      <div class="row"><span class="k">数据时间</span><span class="v">16:00</span></div>
+      <div class="row"><span class="k">PM2.5 / PM10</span><span class="v">12.4 / 21.7 µg/m³</span></div>
+      <div class="row"><span class="k">NO2 / O3</span><span class="v">18.2 / 43.0 µg/m³</span></div>
+      <div class="row"><span class="k">SO2 / CO</span><span class="v">3.1 µg/m³ / 0.312 mg/m³</span></div>
+      <div class="row"><span class="k">温度 / 湿度</span><span class="v">14 °C / 62 %</span></div>
+      <div class="row"><span class="k">数据源状态</span><span class="v">ok（连续失败 0 次）</span></div>
+      <div class="row"><span class="k">温湿度状态</span><span class="v">ok（连续失败 0 次）</span></div>
+    </section>
+
+    <section>
+      <h2>显示与采集</h2>
+      <div class="row"><span class="k">屏幕亮度</span><span class="v">20 %</span></div>
+      <div class="row"><span class="k">屏幕方向</span><span class="v">rotation 0</span></div>
+      <div class="row"><span class="k">刷新间隔</span><span class="v">600 秒</span></div>
+      <div class="row"><span class="k">监测站点</span><span class="v">浦东张江（31.21, 121.58）</span></div>
+    </section>
+
+    <section>
+      <h2>操作</h2>
+      <form style="display:inline"><button type="button">立即刷新数据</button></form>
+      <form style="display:inline;margin-left:10px"><button type="button" class="ghost">重启设备</button></form>
+      <p class="note">页面每 30 秒自动刷新。服务仅监听内网且无认证, 请勿暴露到公网。</p>
+    </section>
+  </div>
+
+  <!-- ================= 配置页 ================= -->
+  <div id="tab-config" class="hide">
+    <section>
+      <h2>显示</h2>
+      <label>屏幕亮度 <b id="bv">20%</b></label>
+      <input type="range" min="0" max="100" value="20" oninput="document.getElementById('bv').textContent=this.value+'%'">
+      <p class="note">0 = 熄灭, 100 = 最亮。低亮度更护眼也更省电。</p>
+      <div class="flex2">
+        <div>
+          <label>屏幕方向</label>
+          <select>
+            <option selected>0 · 默认</option>
+            <option>1 · 旋转 90°</option>
+            <option>2 · 旋转 180°</option>
+            <option>3 · 旋转 270°</option>
+          </select>
+        </div>
+        <div>
+          <label>刷新间隔 (秒)</label>
+          <input type="number" value="600" min="60" max="3600">
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>监测站点</h2>
+      <label>站点</label>
+      <select onchange="sitePick(this)">
+        <option value="0" data-lat="31.21" data-lon="121.58" selected>浦东张江 · 31.21, 121.58</option>
+        <option value="1" data-lat="31.05" data-lon="121.75">浦东惠南 · 31.05, 121.75</option>
+        <option value="2" data-lat="31.19" data-lon="121.70">浦东川沙 · 31.19, 121.70</option>
+        <option value="3" data-lat="31.17" data-lon="121.42">徐汇上师大 · 31.17, 121.42</option>
+        <option value="4" data-lat="31.23" data-lon="121.45">静安 · 31.23, 121.45</option>
+        <option value="5" data-lat="31.23" data-lon="121.48">黄浦 · 31.23, 121.48</option>
+        <option value="6" data-lat="31.26" data-lon="121.50">虹口 · 31.26, 121.50</option>
+        <option value="7" data-lat="31.27" data-lon="121.52">杨浦 · 31.27, 121.52</option>
+        <option value="8" data-lat="31.25" data-lon="121.40">普陀 · 31.25, 121.40</option>
+        <option value="9" data-lat="31.22" data-lon="121.42">长宁 · 31.22, 121.42</option>
+        <option value="10" data-lat="31.11" data-lon="121.38">闵行莘庄 · 31.11, 121.38</option>
+        <option value="11" data-lat="31.40" data-lon="121.49">宝山 · 31.40, 121.49</option>
+        <option value="12" data-lat="31.38" data-lon="121.25">嘉定 · 31.38, 121.25</option>
+        <option value="13" data-lat="31.03" data-lon="121.22">松江 · 31.03, 121.22</option>
+        <option value="14" data-lat="31.15" data-lon="121.12">青浦 · 31.15, 121.12</option>
+        <option value="15" data-lat="30.92" data-lon="121.47">奉贤南桥 · 30.92, 121.47</option>
+        <option value="16" data-lat="30.74" data-lon="121.34">金山 · 30.74, 121.34</option>
+        <option value="17" data-lat="31.62" data-lon="121.40">崇明城桥 · 31.62, 121.40</option>
+        <option value="18" data-lat="31.30" data-lon="120.60">苏州 · 31.30, 120.60</option>
+        <option value="19" data-lat="30.27" data-lon="120.16">杭州 · 30.27, 120.16</option>
+        <option value="-1">自定义坐标（手动填下面的经纬度）</option>
+      </select>
+      <div class="flex2">
+        <div><label>纬度</label><input id="latIn" value="31.21" readonly></div>
+        <div><label>经度</label><input id="lonIn" value="121.58" readonly></div>
+      </div>
+      <label>时区偏移 (小时, 东八区填 8)</label>
+      <input type="number" min="-12" max="14" value="8">
+      <p class="note">选站点会直接替换经纬度；保存后立刻按新坐标拉数据并重画 24h 曲线。数据来自 Open-Meteo 网格模式（约 11 km 分辨率），相邻区的差别会被平滑。</p>
+      <script>
+        function sitePick(s){
+          var o=s.options[s.selectedIndex];
+          var la=o.getAttribute('data-lat'),lo=o.getAttribute('data-lon');
+          var A=document.getElementById('latIn'),B=document.getElementById('lonIn');
+          if(la){A.value=la;B.value=lo;}
+          A.readOnly=!!la;B.readOnly=!!la;
+        }
+      </script>
+    </section>
+
+    <section>
+      <h2>WiFi</h2>
+      <label>SSID</label>
+      <input value="Zhangjiang-5G">
+      <label>密码</label>
+      <input type="password" placeholder="留空表示不修改">
+      <p class="note">修改 SSID 或填入密码后设备会重启并重新连接。</p>
+    </section>
+
+    <button type="button">保存设置</button>
+    <button type="button" class="ghost" style="margin-left:10px">重启设备</button>
+  </div>
+
+  <!-- ================= WiFi 扫描页 ================= -->
+  <div id="tab-wifi" class="hide">
+    <section>
+      <h2>周边 WiFi</h2>
+      <table>
+        <tr><th>SSID</th><th>信号</th><th>信道</th><th>加密</th></tr>
+        <tr><td>Zhangjiang-5G <span style="color:#35d6e0;font-size:12px">· 已连接</span></td><td class="mono">-52 dBm</td><td class="mono">6</td><td>加密</td></tr>
+        <tr><td>Zhangjiang-2.4G</td><td class="mono">-61 dBm</td><td class="mono">11</td><td>加密</td></tr>
+        <tr><td>CMCC-Office</td><td class="mono">-74 dBm</td><td class="mono">1</td><td>加密</td></tr>
+        <tr><td>Guest-Net</td><td class="mono">-83 dBm</td><td class="mono">6</td><td>开放</td></tr>
+        <tr><td>(隐藏网络)</td><td class="mono">-88 dBm</td><td class="mono">3</td><td>加密</td></tr>
+      </table>
+      <p class="note">共发现 5 个网络。扫描时射频会被短暂占用, 屏幕数据不受影响。</p>
+      <p><a href="#config" onclick="showTab('config')" style="color:#35d6e0">去配置页修改 WiFi →</a></p>
+    </section>
+  </div>
+
+  <!-- ================= JSON ================= -->
+  <div id="tab-json" class="hide">
+    <section>
+      <h2>GET /json</h2>
+      <pre style="overflow:auto;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:#9fd8c0;margin:0">{
+  "fw": "3.4",
+  "uptime": 184542,
+  "time": "2026-12-08 16:42:10",
+  "wifi": {
+    "status": "已连接", "ssid": "Zhangjiang-5G",
+    "rssi": -52, "signal": 96, "ip": "192.168.1.88",
+    "gw": "192.168.1.1", "mask": "255.255.255.0",
+    "dns": "192.168.1.1", "channel": 6,
+    "bssid": "A4:56:02:1C:8F:31", "mac": "5C:CF:7F:12:AB:09"
+  },
+  "system": { "cpu": 80, "loopHz": 6142, "flash": 4194304,
+    "flashReal": 4194304, "flashSpeed": 40000000,
+    "heap": 27864, "heapLow": 25392, "heapBoot": 45680,
+    "maxBlock": 24112, "frag": 6, "contStack": 3920,
+    "sketch": 381264, "sketchFree": 667312, "sketchPct": 36,
+    "md5": "9f2c41ab77de", "reset": "Software/System restart" },
+  "air": { "valid": true, "aqi": 42, "level": "Good",
+    "pm25": 12.4, "pm10": 21.7, "no2": 18.2, "o3": 43.0,
+    "so2": 3.1, "co": 0.312, "temp": 14, "humi": 62, "time": "16:00" },
+  "source": { "last": "ok", "fails": 0 },
+  "display": { "brightness": 20, "rotation": 0, "refresh": 600,
+    "site": "浦东张江", "lat": "31.21", "lon": "121.58", "tz": 8 }
+}</pre>
+      <p class="note">可用于 Home Assistant / 脚本轮询, 无需解析 HTML。</p>
+    </section>
+  </div>
+</div>
+
+<script>
+function showTab(name){
+  ['status','config','wifi','json'].forEach(function(t){
+    document.getElementById('tab-'+t).classList.toggle('hide', t!==name);
+  });
+  document.querySelectorAll('nav a').forEach(function(a){
+    a.classList.toggle('on', a.dataset.tab===name);
+  });
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('nav a').forEach(function(a){
+  a.addEventListener('click', function(){ showTab(a.dataset.tab); });
+});
+</script>
+</body>
+</html>
