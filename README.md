@@ -130,4 +130,6 @@ python tools\serial_capture.py COM3 60
 
 ## 许可
 
-仓库暂未附带开源许可证。第三方库（ArduinoJson、TFT_eSPI）遵循各自目录中的许可文件。
+本项目采用 [MIT License](LICENSE) 开源，Copyright (c) 2026 luzhemin。
+
+第三方库（ArduinoJson、TFT_eSPI）遵循各自目录中的许可文件。
